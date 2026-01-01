@@ -1,0 +1,52 @@
+Create new Symfony Project using Composer:
+composer create-project symfony/skeleton product-api
+
+Start the server:
+php -S localhost:8080 -t public
+php -S 127.0.0.1:8000 -t public
+
+composer require maker --dev
+
+To see status of my Symfony Recipes:
+composer recipes
+
+Available Console Commands:
+php bin/console list
+
+To check what speccific command could do?
+php bin/console help make:controller
+
+To make controller:
+php bin/console make:controller <ClassName>
+
+To see which routes are available in the app:
+php bin/console debug:router
+
+Create Database:
+php bin/console doctrine:database:create
+
+Quick Sanity check:
+php bin/console doctrine:query:sql "SHOW TABLES"
+
+Entity Making:
+php bin/console make:entity
+
+Migrations:
+php bin/console make:migration
+
+for data filling for testing: download this:
+composer require --dev orm-fixtures
+
+After writing the data in AddFixtures + Flushing, to load in DB:
+php bin/console doctrine:fixtures:load
+
+Run any SQL query directly from cmdline:
+php bin/console dbal:run-sql "SELECT * FROM product"
+
+
+APIS
+-----------------------------------------------
+to request:
+http GET http://127.0.0.1:8000/api/products
+
+Or Postman
